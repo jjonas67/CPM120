@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- #DEFINE PREFIX CPM120BU -->
+<devicetemplate>
+	<deviceinfo caption="CPM120BU" name="CPM120BU" version="0.0" icon="img\application.ico" deviceid="CPM120BU" devicetype="application" PLCApplicationID="CPM120BU">
+		<description>CPM120BU</description>
+		<protocols><protocol>TM173O_825p2_appl</protocol></protocols>
+	</deviceinfo>
+	<plcconfig>
+		<hmi>
+			<tree name="treeCommissioning">
+				<node name="PREFIX" caption="CPM120BU" icon="%CATALOG%\Applications\img\application.ico" menu="menuRemovePLC" datalink="PREFIX" captionedit="false" expand="true">
+					<node STDGRIDICONS="" window="maingrid" name="PREFIX_menu30000" caption="Set" data="../../config/values"/></node>
+			</tree>
+		</hmi>
+		<templatedata>
+			<PREFIX/>
+		</templatedata>
+		<extensions>
+		</extensions>
+		<datadef version="1.0">
+			<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+				<xs:element name="PREFIX">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="insertableDevice">
+								<xs:sequence>
+								</xs:sequence>
+								<xs:attribute name="oncreatenode" type="xs:string" fixed="configurator.OnCreateDeviceChild"/>
+								<xs:attribute name="onloadnode" type="xs:string" fixed="configurator.OnLoadDeviceChild"/>
+								<xs:attribute name="ondeletenode" type="xs:string" fixed="configurator.OnDeleteDeviceChild"/>
+								<xs:attribute name="PLCProject" type="xs:string" fixed=""/>
+								<xs:attribute name="noAutoGenCaption" type="xs:boolean" fixed="true"/>
+							</xs:extension>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:schema>
+		</datadef>
+		<cfgSettings>
+			<item name="newAccessLevelFormat">true</item>
+		</cfgSettings>
+	</plcconfig>
+	<deviceconfig>
+		<hmi>
+			<tree name="tree1">
+				<node name="PREFIX" caption="CPM120BU" icon="%CATALOG%\Applications\img\application.ico" menu="menuRemovePLC" datalink="PREFIX" captionedit="false" expand="true">
+					<node STDGRIDICONS="" window="maingrid" name="PREFIX_menu30000" caption="Set" data="../../config/values"/></node>
+			</tree>
+		</hmi>
+		<templatedata>
+			<PREFIX/>
+		</templatedata>
+		<settings>
+			<item name="newAccessLevelFormat">true</item>
+		</settings>
+		<extensions>
+			<eventhandler event="OnLoadTemplate">configurator.OnLoadDeviceTemplate</eventhandler>
+		</extensions>
+		<datadef version="1.0">
+			<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+				<xs:element name="PREFIX">
+					<xs:complexType>
+						<xs:complexContent>
+							<xs:extension base="insertableDevice">
+								<xs:sequence>
+								</xs:sequence>
+								<xs:attribute name="oncreatenode" type="xs:string" fixed="configurator.OnCreateDeviceChild"/>
+								<xs:attribute name="onloadnode" type="xs:string" fixed="configurator.OnLoadDeviceChild"/>
+								<xs:attribute name="ondeletenode" type="xs:string" fixed="configurator.OnDeleteDeviceChild"/>
+								<xs:attribute name="PLCProject" type="xs:string" fixed="CPM120BU.RSM"/>
+								<xs:attribute name="noAutoGenCaption" type="xs:boolean" fixed="true"/>
+							</xs:extension>
+						</xs:complexContent>
+					</xs:complexType>
+				</xs:element>
+			</xs:schema>
+		</datadef>
+		<parameters><par ipa="16384" name="AMBSET" descr="" typetarg="float" typepar="float" readonly="false" defval="45" scale="1" offs="0" form="%.2f" um="F" min="0" max="120" accesslevel="0"><protocol name="Modbus" commaddr="16384" commsubindex="0"/><protocol name="GDB" commaddr="16384" commsubindex=""/><menu id="30000" order="0"/><option dataBlock="%MW200.0" typeIEC="REAL"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16386" name="HPTargTank" descr="" typetarg="short" typepar="short" readonly="false" defval="140" scale="1" offs="0" form="%.1D" um="F" min="50" max="160" accesslevel="0"><protocol name="Modbus" commaddr="16386" commsubindex="0"/><protocol name="GDB" commaddr="16386" commsubindex=""/><option dataBlock="%MW200.2" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16387" name="HPWrmCutin" descr="" typetarg="short" typepar="short" readonly="false" defval="125" scale="1" offs="0" form="%.1D" um="F" min="50" max="160" accesslevel="0"><protocol name="Modbus" commaddr="16387" commsubindex="0"/><protocol name="GDB" commaddr="16387" commsubindex=""/><option dataBlock="%MW200.3" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16388" name="HPColdCutin" descr="" typetarg="short" typepar="short" readonly="false" defval="115" scale="1" offs="0" form="%.1D" um="F" min="50" max="160" accesslevel="0"><protocol name="Modbus" commaddr="16388" commsubindex="0"/><protocol name="GDB" commaddr="16388" commsubindex=""/><option dataBlock="%MW200.4" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16389" name="ColdTankSens" descr="" typetarg="short" typepar="short" readonly="false" defval="74" scale="1" offs="0" form="%.1D" um="F" min="-32" max="250" accesslevel="0"><protocol name="Modbus" commaddr="16389" commsubindex="0"/><protocol name="GDB" commaddr="16389" commsubindex=""/><option dataBlock="%MW200.5" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16390" name="ReCycTimSet" descr="" typetarg="short" typepar="short" readonly="false" defval="10" scale="1" offs="0" form="%.1D" um="S" min="0" max="30" accesslevel="0"><protocol name="Modbus" commaddr="16390" commsubindex="0"/><protocol name="GDB" commaddr="16390" commsubindex=""/><option dataBlock="%MW200.6" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="16391" name="CyclTimeSet" descr="" typetarg="short" typepar="short" readonly="false" defval="360" scale="1" offs="0" form="%.1D" um="S" min="0" max="500" accesslevel="0"><protocol name="Modbus" commaddr="16391" commsubindex="0"/><protocol name="GDB" commaddr="16391" commsubindex=""/><option dataBlock="%MW200.7" typeIEC="INT"/><option name="dbScale">1</option><option name="dbOffset">0</option></par><par ipa="8960" name="HPTargTankSV" descr="" typetarg="unsignedShort" typepar="unsignedShort" readonly="false" defval="140" scale="1" offs="0" form="%.1D" um="F" min="100" max="160" accesslevel="0"><protocol name="Modbus" commaddr="8960" commsubindex="0"/><protocol name="GDB" commaddr="8960" commsubindex=""/><option dataBlock="%MW201.0" typeIEC="UINT"/><option name="dbScale">1</option><option name="dbOffset">0</option><option parType="status"/></par><par ipa="8961" name="HPWrmCutinSV" descr="" typetarg="unsignedShort" typepar="unsignedShort" readonly="false" defval="125" scale="1" offs="0" form="%.1D" um="F" min="100" max="140" accesslevel="0"><protocol name="Modbus" commaddr="8961" commsubindex="0"/><protocol name="GDB" commaddr="8961" commsubindex=""/><option dataBlock="%MW201.1" typeIEC="UINT"/><option name="dbScale">1</option><option name="dbOffset">0</option><option parType="status"/></par><par ipa="8962" name="HPColdCutinSV" descr="" typetarg="unsignedShort" typepar="unsignedShort" readonly="false" defval="115" scale="1" offs="0" form="%.1D" um="F" min="90" max="125" accesslevel="0"><protocol name="Modbus" commaddr="8962" commsubindex="0"/><protocol name="GDB" commaddr="8962" commsubindex=""/><option dataBlock="%MW201.2" typeIEC="UINT"/><option name="dbScale">1</option><option name="dbOffset">0</option><option parType="status"/></par><par ipa="8963" name="ColdTankSensSV" descr="" typetarg="unsignedShort" typepar="unsignedShort" readonly="false" defval="130" scale="1" offs="0" form="%.1D" um="F" min="-50" max="250" accesslevel="0"><protocol name="Modbus" commaddr="8963" commsubindex="0"/><protocol name="GDB" commaddr="8963" commsubindex=""/><option dataBlock="%MW201.3" typeIEC="UINT"/><option name="dbScale">1</option><option name="dbOffset">0</option><option parType="status"/></par></parameters>
+		<enums><enum id="1000"><elem value="0" descr="Hidden"/><elem value="1" descr="Visible"/><elem value="2" descr="VisibleRow1Blink"/><elem value="3" descr="VisibleRow2Blink"/><elem value="4" descr="VisibleAllBlink"/></enum></enums>
+		<redefPars><redefPar ipa="15782" defval="16" min="1" max="247"/><redefPar ipa="15787" defval="1" max="5"/></redefPars>
+	</deviceconfig>
+</devicetemplate>

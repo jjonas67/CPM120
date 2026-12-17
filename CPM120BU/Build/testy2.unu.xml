@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<unuObjects fileVersion="1.0" sourceCodeID="3698612592">
+	<unuGlobalVars>
+		<uvar name="CyclTimeSP" type="INT" addr="Auto" sid="V::CYCLTIMESP" descr="" group="Global_vars"/>
+		<uvar name="ReCycTimSP" type="INT" addr="Auto" sid="V::RECYCTIMSP" descr="" group="Global_vars"/>
+		<uvar name="sysMbMRtuNetList" type="MbMRtuNetList" addr="Auto" sid="V:MODBUS_CFG:SYSMBMRTUNETLIST" descr="Status of ModbusRTU Master Net list" group="Diagnostic"/>
+		<uvar name="sysCopmNetList" type="COPM_NETLIST_STRUCT" addr="Auto" sid="V:CANOPEN_CFG:SYSCOPMNETLIST" descr="Status of CANopen Master Net list" group="Diagnostic"/>
+	</unuGlobalVars>
+	<unuLocalVars>
+		<program name="FBD1" sid="P:MAIN:FBD1">
+			<uvar name="TermTimer1" type="TOF" addr="Auto" sid="V::FBD1.TERMTIMER1" descr=""/>
+			<uvar name="R1" type="REAL" addr="%IR0.0" sid="V::FBD1.R1" descr=""/>
+			<uvar name="ONCMD" type="BOOL" addr="Auto" sid="V::FBD1.ONCMD" descr=""/>
+			<uvar name="TERMHi" type="BOOL" addr="Auto" sid="V::FBD1.TERMHI" descr=""/>
+			<uvar name="AMBOK" type="BOOL" addr="Auto" sid="V::FBD1.AMBOK" descr=""/>
+			<uvar name="TERMOK" type="BOOL" addr="Auto" sid="V::FBD1.TERMOK" descr=""/>
+			<uvar name="AMBLo" type="BOOL" addr="Auto" sid="V::FBD1.AMBLO" descr=""/>
+			<uvar name="TANKCold" type="BOOL" addr="Auto" sid="V::FBD1.TANKCOLD" descr=""/>
+			<uvar name="TANKWarm" type="BOOL" addr="Auto" sid="V::FBD1.TANKWARM" descr=""/>
+			<uvar name="RECYCTimer1_0" type="TOF" addr="Auto" sid="V::FBD1.RECYCTIMER1_0" descr=""/>
+			<uvar name="RECYCDelay" type="BOOL" addr="Auto" sid="V::FBD1.RECYCDELAY" descr=""/>
+			<uvar name="CYCLIMTimer1_1" type="TOF" addr="Auto" sid="V::FBD1.CYCLIMTIMER1_1" descr=""/>
+			<uvar name="CYCLIMStat" type="BOOL" addr="Auto" sid="V::FBD1.CYCLIMSTAT" descr=""/>
+			<uvar name="COLDSnsATTarg" type="BOOL" addr="Auto" sid="V::FBD1.COLDSNSATTARG" descr=""/>
+			<uvar name="CYCLIMTimer1_2" type="TOF" addr="Auto" sid="V::FBD1.CYCLIMTIMER1_2" descr=""/>
+			<uvar name="CYCLTMDly_0" type="TON" addr="Auto" sid="V::FBD1.CYCLTMDLY_0" descr=""/>
+		</program>
+	</unuLocalVars>
+	<unuPrograms/>
+	<unuFunctionBlocks>
+		<functionBlock name="$GetMenuDynamic" sid="FB:MENU:$GETMENUDYNAMIC"/>
+		<functionBlock name="sysMbMRtu_GetSlaveStatus" sid="FB:ALMODBUSRTU:SYSMBMRTU_GETSLAVESTATUS"/>
+		<functionBlock name="sysMbMRtu_GetMasterStatus" sid="FB:ALMODBUSRTU:SYSMBMRTU_GETMASTERSTATUS"/>
+		<functionBlock name="ModbusRTU_WriteMultCoils2" sid="FB:ALMODBUSRTU:MODBUSRTU_WRITEMULTCOILS2"/>
+		<functionBlock name="ModbusRTU_WriteSingleReg2" sid="FB:ALMODBUSRTU:MODBUSRTU_WRITESINGLEREG2"/>
+		<functionBlock name="ModbusRTU_WriteSingleCoil2" sid="FB:ALMODBUSRTU:MODBUSRTU_WRITESINGLECOIL2"/>
+		<functionBlock name="ModbusRTU_ReadDiscrInputs2" sid="FB:ALMODBUSRTU:MODBUSRTU_READDISCRINPUTS2"/>
+		<functionBlock name="ModbusRTU_ReadCoils2" sid="FB:ALMODBUSRTU:MODBUSRTU_READCOILS2"/>
+		<functionBlock name="ModbusRTU_ReadInputRegs2" sid="FB:ALMODBUSRTU:MODBUSRTU_READINPUTREGS2"/>
+		<functionBlock name="ModbusRTU_WriteMultRegs2" sid="FB:ALMODBUSRTU:MODBUSRTU_WRITEMULTREGS2"/>
+		<functionBlock name="ModbusRTU_ReadHoldingRegs2" sid="FB:ALMODBUSRTU:MODBUSRTU_READHOLDINGREGS2"/>
+		<functionBlock name="ModbusRTU_ReadDeviceIdent" sid="FB:ALMODBUSRTU:MODBUSRTU_READDEVICEIDENT"/>
+		<functionBlock name="sysCopm_SlaveSetObjInteger" sid="FB:ALCOPM:SYSCOPM_SLAVESETOBJINTEGER"/>
+		<functionBlock name="sysCopm_SlaveSetObjReal" sid="FB:ALCOPM:SYSCOPM_SLAVESETOBJREAL"/>
+		<functionBlock name="sysCopm_SlaveSetObjBuffer" sid="FB:ALCOPM:SYSCOPM_SLAVESETOBJBUFFER"/>
+		<functionBlock name="sysCopm_SlaveGetObjInteger" sid="FB:ALCOPM:SYSCOPM_SLAVEGETOBJINTEGER"/>
+		<functionBlock name="sysCopm_SlaveGetObjReal" sid="FB:ALCOPM:SYSCOPM_SLAVEGETOBJREAL"/>
+		<functionBlock name="sysCopm_SlaveGetObjBuffer" sid="FB:ALCOPM:SYSCOPM_SLAVEGETOBJBUFFER"/>
+	</unuFunctionBlocks>
+	<unuFunctions>
+		<function name="sysScrollStringDisp" sid="F:TGT:SYSSCROLLSTRINGDISP"/>
+		<function name="WriteStrLocalDisplay" sid="F:TGT:WRITESTRLOCALDISPLAY"/>
+		<function name="WriteStringLCD" sid="F:TGT:WRITESTRINGLCD"/>
+		<function name="WriteNumLocalDisplay" sid="F:TGT:WRITENUMLOCALDISPLAY"/>
+		<function name="WriteNumLCD" sid="F:TGT:WRITENUMLCD"/>
+		<function name="sysDBase_SetExtMenus" sid="F:ALDATABASE:SYSDBASE_SETEXTMENUS"/>
+		<function name="sysMbSRtu_Boot" sid="F:ALMODBUSRTU:SYSMBSRTU_BOOT"/>
+		<function name="sysMbMRtu_SetCurrMsgOneShotVar" sid="F:ALMODBUSRTU:SYSMBMRTU_SETCURRMSGONESHOTVAR"/>
+		<function name="sysMbMRtu_SetCurrMsgOneShotVar2" sid="F:ALMODBUSRTU:SYSMBMRTU_SETCURRMSGONESHOTVAR2"/>
+		<function name="sysMbMRtu_MsgConfigCompleted" sid="F:ALMODBUSRTU:SYSMBMRTU_MSGCONFIGCOMPLETED"/>
+		<function name="sysMbMRtu_MsgConfigCompleted2" sid="F:ALMODBUSRTU:SYSMBMRTU_MSGCONFIGCOMPLETED2"/>
+		<function name="sysMbMRtu_CloseChn" sid="F:ALMODBUSRTU:SYSMBMRTU_CLOSECHN"/>
+		<function name="sysMbMRtu_Boot" sid="F:ALMODBUSRTU:SYSMBMRTU_BOOT"/>
+		<function name="sysCopm_MemoryMappingArr" sid="F:ALCOPM:SYSCOPM_MEMORYMAPPINGARR"/>
+	</unuFunctions>
+	<pouMap>
+		<obj name="COPMBoot" sid="T::COPMBOOT" type="task">
+			<dep name="CopMBoot" sid="P:CANOPEN_CFG:COPMBOOT"/>
+		</obj>
+		<obj name="Init" sid="T::INIT" type="task">
+			<dep name="InitParDB" sid="P:CONFIGURATION_DEFINITIONS:INITPARDB"/>
+		</obj>
+		<obj name="MbBoot" sid="T::MBBOOT" type="task">
+			<dep name="$$MbSBoot_1" sid="P:MODBUS_CFG:$$MBSBOOT_1"/>
+		</obj>
+		<obj name="Menu" sid="T::MENU" type="task">
+			<dep name="$ApplicationMenu" sid="P:MENU:$APPLICATIONMENU"/>
+		</obj>
+		<obj name="Timed" sid="T::TIMED" type="task">
+			<dep name="main" sid="P:MAIN:MAIN"/>
+			<dep name="FBD1" sid="P:MAIN:FBD1"/>
+			<dep name="LAD1" sid="P:MAIN:LAD1"/>
+			<dep name="FBD_SCALING" sid="P:MAIN:FBD_SCALING"/>
+		</obj>
+		<obj name="_$$DUMMY_POU_OBJECT$$_" sid="P::_$$DUMMY_POU_OBJECT$$_" type="program"/>
+		<obj name="$GetEnumData" sid="FB:MENU:$GETENUMDATA" type="functionBlock"/>
+		<obj name="$ShowItem" sid="FB:MENU:$SHOWITEM" type="functionBlock">
+			<dep name="$PrintValue" sid="F:MENU:$PRINTVALUE"/>
+			<dep name="$GetEnumValuePosition" sid="F:MENU:$GETENUMVALUEPOSITION"/>
+			<dep name="$SetUnityLed" sid="F:MENU:$SETUNITYLED"/>
+			<dep name="$IsValidAccessLevel" sid="F:MENU:$ISVALIDACCESSLEVEL"/>
+			<dep name="$VisibilityManager" sid="FB:MENU:$VISIBILITYMANAGER"/>
+			<dep name="$GetParameterInfo" sid="FB:MENU:$GETPARAMETERINFO"/>
+			<dep name="$GetMenuItemInfo" sid="FB:MENU:$GETMENUITEMINFO"/>
+			<dep name="$PrintDate" sid="F:MENU:$PRINTDATE"/>
+			<dep name="sysDBaseGetValue_U8" sid="F:ALDATABASE:SYSDBASEGETVALUE_U8"/>
+			<dep name="$PrintClock" sid="F:MENU:$PRINTCLOCK"/>
+			<dep name="sysDBaseGetValue_U32" sid="F:ALDATABASE:SYSDBASEGETVALUE_U32"/>
+			<dep name="sysDBaseGetValue_Float32" sid="F:ALDATABASE:SYSDBASEGETVALUE_FLOAT32"/>
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+		</obj>
+		<obj name="$GetParameterInfo" sid="FB:MENU:$GETPARAMETERINFO" type="functionBlock">
+			<dep name="sysDBaseGetValue_Bool" sid="F:ALDATABASE:SYSDBASEGETVALUE_BOOL"/>
+			<dep name="sysDBaseGetValue_S16" sid="F:ALDATABASE:SYSDBASEGETVALUE_S16"/>
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="sysDBaseGetValue_U8" sid="F:ALDATABASE:SYSDBASEGETVALUE_U8"/>
+			<dep name="sysDBaseGetValue_U32" sid="F:ALDATABASE:SYSDBASEGETVALUE_U32"/>
+			<dep name="sysDBaseGetValue_Float32" sid="F:ALDATABASE:SYSDBASEGETVALUE_FLOAT32"/>
+		</obj>
+		<obj name="$VisibilityManager" sid="FB:MENU:$VISIBILITYMANAGER" type="functionBlock"/>
+		<obj name="$MenuItemsList" sid="FB:MENU:$MENUITEMSLIST" type="functionBlock">
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE"/>
+			<dep name="$EditMode" sid="FB:MENU:$EDITMODE"/>
+			<dep name="$GetMenuItemInfo" sid="FB:MENU:$GETMENUITEMINFO"/>
+			<dep name="$GoUpDown" sid="FB:MENU:$GOUPDOWN"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+			<dep name="$ShowItem" sid="FB:MENU:$SHOWITEM"/>
+			<dep name="$CallbackProcedure" sid="FB:MENU:$CALLBACKPROCEDURE"/>
+			<dep name="$GetMenuSize" sid="F:MENU:$GETMENUSIZE"/>
+		</obj>
+		<obj name="$GoUpDown" sid="FB:MENU:$GOUPDOWN" type="functionBlock">
+			<dep name="$ShowItem" sid="FB:MENU:$SHOWITEM"/>
+		</obj>
+		<obj name="$MenusList" sid="FB:MENU:$MENUSLIST" type="functionBlock">
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE"/>
+			<dep name="$MenuItemsList" sid="FB:MENU:$MENUITEMSLIST"/>
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+			<dep name="$GoUpDown" sid="FB:MENU:$GOUPDOWN"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+			<dep name="$ShowItem" sid="FB:MENU:$SHOWITEM"/>
+		</obj>
+		<obj name="$EnterParPass" sid="FB:MENU:$ENTERPARPASS" type="functionBlock">
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE"/>
+			<dep name="$SetPassword" sid="FB:MENU:$SETPASSWORD"/>
+			<dep name="$MenusList" sid="FB:MENU:$MENUSLIST"/>
+			<dep name="$GoUpDown" sid="FB:MENU:$GOUPDOWN"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+			<dep name="$ShowItem" sid="FB:MENU:$SHOWITEM"/>
+		</obj>
+		<obj name="$EditMode" sid="FB:MENU:$EDITMODE" type="functionBlock">
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE"/>
+			<dep name="$CallbackProcedure" sid="FB:MENU:$CALLBACKPROCEDURE"/>
+			<dep name="$SetParameterValue" sid="FB:MENU:$SETPARAMETERVALUE"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="$PrintValue" sid="F:MENU:$PRINTVALUE"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+			<dep name="$GetEnumData" sid="FB:MENU:$GETENUMDATA"/>
+			<dep name="$GetEnumValuePosition" sid="F:MENU:$GETENUMVALUEPOSITION"/>
+			<dep name="$GetParameterInfo" sid="FB:MENU:$GETPARAMETERINFO"/>
+			<dep name="$GetMenuItemInfo" sid="FB:MENU:$GETMENUITEMINFO"/>
+		</obj>
+		<obj name="$FundamentalState" sid="FB:MENU:$FUNDAMENTALSTATE" type="functionBlock">
+			<dep name="$MenusList" sid="FB:MENU:$MENUSLIST"/>
+			<dep name="$EnterParPass" sid="FB:MENU:$ENTERPARPASS"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="sysDBaseGetValue_Float32" sid="F:ALDATABASE:SYSDBASEGETVALUE_FLOAT32"/>
+			<dep name="$CheckNavigationCommand" sid="F:MENU:$CHECKNAVIGATIONCOMMAND"/>
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+			<dep name="$ResetUnityLeds" sid="F:MENU:$RESETUNITYLEDS"/>
+		</obj>
+		<obj name="$SetPassword" sid="FB:MENU:$SETPASSWORD" type="functionBlock">
+			<dep name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE"/>
+			<dep name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED"/>
+			<dep name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16"/>
+			<dep name="$GetTimer" sid="F:MENU:$GETTIMER"/>
+		</obj>
+		<obj name="$SetParameterValue" sid="FB:MENU:$SETPARAMETERVALUE" type="functionBlock">
+			<dep name="sysDBaseSetValue_Float32" sid="F:ALDATABASE:SYSDBASESETVALUE_FLOAT32"/>
+			<dep name="sysDBaseSetValue_Bool" sid="F:ALDATABASE:SYSDBASESETVALUE_BOOL"/>
+			<dep name="sysDBaseSetValue_U32" sid="F:ALDATABASE:SYSDBASESETVALUE_U32"/>
+			<dep name="sysDBaseSetValue_U16" sid="F:ALDATABASE:SYSDBASESETVALUE_U16"/>
+			<dep name="sysDBaseSetValue_S16" sid="F:ALDATABASE:SYSDBASESETVALUE_S16"/>
+			<dep name="sysDBaseSetValue_U8" sid="F:ALDATABASE:SYSDBASESETVALUE_U8"/>
+		</obj>
+		<obj name="$CallbackProcedure" sid="FB:MENU:$CALLBACKPROCEDURE" type="functionBlock">
+			<dep name="CallbackMenu_CLDate" sid="F:TGT:CALLBACKMENU_CLDATE"/>
+			<dep name="CallbackMenu_CLHour" sid="F:TGT:CALLBACKMENU_CLHOUR"/>
+		</obj>
+		<obj name="$GetMenuItemInfo" sid="FB:MENU:$GETMENUITEMINFO" type="functionBlock"/>
+		<obj name="FBD1" sid="P:MAIN:FBD1" type="program">
+			<dep name="CTU" sid="FB:BASIC:CTU"/>
+			<dep name="TOF" sid="FB:BASIC:TOF"/>
+			<dep name="TON" sid="FB:BASIC:TON"/>
+		</obj>
+		<obj name="FBD_SCALING" sid="P:MAIN:FBD_SCALING" type="program"/>
+		<obj name="$ApplicationMenu" sid="P:MENU:$APPLICATIONMENU" type="program">
+			<dep name="$FundamentalState" sid="FB:MENU:$FUNDAMENTALSTATE"/>
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+		</obj>
+		<obj name="main" sid="P:MAIN:MAIN" type="program"/>
+		<obj name="InitParDB" sid="P:CONFIGURATION_DEFINITIONS:INITPARDB" type="program"/>
+		<obj name="$$MbSBoot_1" sid="P:MODBUS_CFG:$$MBSBOOT_1" type="program"/>
+		<obj name="LAD1" sid="P:MAIN:LAD1" type="program"/>
+		<obj name="CopMBoot" sid="P:CANOPEN_CFG:COPMBOOT" type="program"/>
+		<obj name="CTU" sid="FB:BASIC:CTU" type="functionBlock"/>
+		<obj name="TON" sid="FB:BASIC:TON" type="functionBlock"/>
+		<obj name="TOF" sid="FB:BASIC:TOF" type="functionBlock"/>
+		<obj name="$SetDateIcons" sid="F:MENU:$SETDATEICONS" type="function"/>
+		<obj name="$GetMenuSize" sid="F:MENU:$GETMENUSIZE" type="function"/>
+		<obj name="$PrintDate" sid="F:MENU:$PRINTDATE" type="function">
+			<dep name="$SetDateIcons" sid="F:MENU:$SETDATEICONS"/>
+			<dep name="$GetIconBlinkValue" sid="F:MENU:$GETICONBLINKVALUE"/>
+		</obj>
+		<obj name="$SetUnityLed" sid="F:MENU:$SETUNITYLED" type="function"/>
+		<obj name="$GetIconBlinkValue" sid="F:MENU:$GETICONBLINKVALUE" type="function"/>
+		<obj name="$ResetUnityLeds" sid="F:MENU:$RESETUNITYLEDS" type="function"/>
+		<obj name="$SetClockIcons" sid="F:MENU:$SETCLOCKICONS" type="function"/>
+		<obj name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS" type="function">
+			<dep name="$ResetUnityLeds" sid="F:MENU:$RESETUNITYLEDS"/>
+		</obj>
+		<obj name="$PrintValue" sid="F:MENU:$PRINTVALUE" type="function">
+			<dep name="$PrintFormat_HH_MM" sid="F:MENU:$PRINTFORMAT_HH_MM"/>
+			<dep name="$GetEnumData" sid="FB:MENU:$GETENUMDATA"/>
+		</obj>
+		<obj name="$IsValidAccessLevel" sid="F:MENU:$ISVALIDACCESSLEVEL" type="function"/>
+		<obj name="$CheckReturnToFundamentalState" sid="F:MENU:$CHECKRETURNTOFUNDAMENTALSTATE" type="function"/>
+		<obj name="$CheckNavigationEnabled" sid="F:MENU:$CHECKNAVIGATIONENABLED" type="function">
+			<dep name="$ResetUnityLeds" sid="F:MENU:$RESETUNITYLEDS"/>
+			<dep name="$ClearDotsAndIcons" sid="F:MENU:$CLEARDOTSANDICONS"/>
+			<dep name="$CheckNavigationCommand" sid="F:MENU:$CHECKNAVIGATIONCOMMAND"/>
+		</obj>
+		<obj name="$CheckNavigationCommand" sid="F:MENU:$CHECKNAVIGATIONCOMMAND" type="function"/>
+		<obj name="$GetTimer" sid="F:MENU:$GETTIMER" type="function"/>
+		<obj name="$PrintFormat_HH_MM" sid="F:MENU:$PRINTFORMAT_HH_MM" type="function">
+			<dep name="$SetClockIcons" sid="F:MENU:$SETCLOCKICONS"/>
+			<dep name="$GetIconBlinkValue" sid="F:MENU:$GETICONBLINKVALUE"/>
+		</obj>
+		<obj name="$PrintClock" sid="F:MENU:$PRINTCLOCK" type="function">
+			<dep name="$SetClockIcons" sid="F:MENU:$SETCLOCKICONS"/>
+			<dep name="$GetIconBlinkValue" sid="F:MENU:$GETICONBLINKVALUE"/>
+		</obj>
+		<obj name="$GetEnumValuePosition" sid="F:MENU:$GETENUMVALUEPOSITION" type="function">
+			<dep name="$GetEnumData" sid="FB:MENU:$GETENUMDATA"/>
+		</obj>
+		<obj name="sysDBaseSetValue_U16" sid="F:ALDATABASE:SYSDBASESETVALUE_U16" type="function"/>
+		<obj name="sysDBaseSetValue_Float32" sid="F:ALDATABASE:SYSDBASESETVALUE_FLOAT32" type="function"/>
+		<obj name="sysDBaseSetValue_U32" sid="F:ALDATABASE:SYSDBASESETVALUE_U32" type="function"/>
+		<obj name="sysDBaseSetValue_U8" sid="F:ALDATABASE:SYSDBASESETVALUE_U8" type="function"/>
+		<obj name="sysDBaseGetValue_Float32" sid="F:ALDATABASE:SYSDBASEGETVALUE_FLOAT32" type="function"/>
+		<obj name="sysDBaseGetValue_U16" sid="F:ALDATABASE:SYSDBASEGETVALUE_U16" type="function"/>
+		<obj name="sysDBaseGetValue_S16" sid="F:ALDATABASE:SYSDBASEGETVALUE_S16" type="function"/>
+		<obj name="sysDBaseGetValue_Bool" sid="F:ALDATABASE:SYSDBASEGETVALUE_BOOL" type="function"/>
+		<obj name="sysDBaseGetValue_U32" sid="F:ALDATABASE:SYSDBASEGETVALUE_U32" type="function"/>
+		<obj name="sysDBaseGetValue_U8" sid="F:ALDATABASE:SYSDBASEGETVALUE_U8" type="function"/>
+		<obj name="CallbackMenu_CLDate" sid="F:TGT:CALLBACKMENU_CLDATE" type="function"/>
+		<obj name="CallbackMenu_CLHour" sid="F:TGT:CALLBACKMENU_CLHOUR" type="function"/>
+		<obj name="sysDBaseSetValue_Bool" sid="F:ALDATABASE:SYSDBASESETVALUE_BOOL" type="function"/>
+		<obj name="sysDBaseSetValue_S16" sid="F:ALDATABASE:SYSDBASESETVALUE_S16" type="function"/>
+	</pouMap>
+</unuObjects>
